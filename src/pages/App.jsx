@@ -89,6 +89,9 @@ export default function App() {
 
       <div className="app-scroll" ref={scrollRef}>
         <div className="app-marca"><Marca tamano="pequena" /></div>
+        {/* Logo arriba a la derecha (solo computador). Va por encima del
+            contenido, así que no desplaza nada. */}
+        <div className="app-logo-esquina" aria-hidden="true"><Marca tamano="pequena" /></div>
 
         {pestana === 'reto' && (
           <RetoView

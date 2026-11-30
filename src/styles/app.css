@@ -21,6 +21,7 @@
 }
 .app-scroll > *{width:100%;max-width:var(--ancho-contenido);}
 .app-marca{margin-bottom:18px;}
+.app-logo-esquina{display:none;}
 
 /* ---- Encabezado de cada pestaña ---- */
 .pantalla-encabezado{text-align:center;margin-bottom:20px;}
@@ -191,7 +192,31 @@
     background:var(--naranja);
     color:#fff;
   }
-  .app-scroll{padding:32px 48px 12px;}
+  .app-scroll{padding:32px 48px 12px;position:relative;}
+  /* Logo en la esquina superior derecha: posición absoluta, sube con el
+     scroll y no ocupa espacio. Los títulos dejan libre su ancho para no
+     quedar debajo de él. */
+  .app-logo-esquina{
+    display:none;
+    position:absolute;
+    top:28px;
+    right:40px;
+    width:var(--logo-esquina);
+    pointer-events:none;
+  }
+  .app-logo-esquina .marca-logo{width:100%;margin:0;}
+  .app-shell{
+    --logo-esquina:clamp(130px, calc(130px + 50 * (100vw - 960px) / 1600), 180px);
+    /* Ancho del área de contenido y del contenido centrado en ella */
+    --area:calc(100vw - var(--ancho-lateral));
+    --contenido:min(var(--ancho-contenido), calc(var(--area) - 96px));
+  }
+  /* El título termina antes del logo cuando el contenido llega hasta él
+     (pantallas angostas); en pantallas anchas no cambia nada. */
+  .reto-titulo,
+  .pantalla-saludo{
+    max-width:min(100%, calc(var(--area) - 40px - var(--logo-esquina) - 40px - (var(--area) - var(--contenido)) / 2));
+  }
   /* Cuando el Cronograma cabe en la pantalla queda centrado en el alto; si
      no cabe, los márgenes automáticos valen 0 y se hace scroll normal. */
   .app-scroll > .cronograma{margin-top:auto;margin-bottom:auto;}
@@ -199,4 +224,15 @@
 
   .pantalla-encabezado{text-align:left;margin-bottom:28px;}
   .pantalla-descripcion{margin:0;max-width:56ch;font-size:var(--fs-texto);}
+}
+
+/* Desde 1024 px se muestra el logo de la esquina. Entre 960 y 1023 px no hay
+   espacio: obligaría al título del Reto a bajar una línea (el logo sigue en
+   la barra lateral). */
+@media (min-width:1024px){
+  .app-logo-esquina{display:block;}
+}
+@media (min-width:960px) and (max-width:1023px){
+  .reto-titulo,
+  .pantalla-saludo{max-width:none;}
 }
