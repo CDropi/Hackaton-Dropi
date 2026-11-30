@@ -74,27 +74,65 @@
 .reto-intro{font-size:var(--fs-texto);line-height:1.6;color:#fff;margin:14px auto 0;max-width:60ch;}
 .reto-cierre{font-size:var(--fs-pequeno);color:var(--texto-suave);margin:12px 0 0;}
 .reto-cierre strong{color:#fff;}
-/* ---- Banner hacia la landing con las reglas ---- */
+/* ---- Banner hacia la landing con las reglas ----
+   Fondo y Codi del equipo de diseño. En celular: título, texto y botón uno
+   debajo del otro. En computador: en fila, con una línea entre el título y
+   el texto, y Codi junto al botón cuando hay espacio. */
 .reto-banner{
+  margin:22px 0 18px;
+  background:#0a0605 url("/media/Banner-Reglas_Fondo.webp") center / cover no-repeat;
+  overflow:hidden;
+  container-type:inline-size;
+}
+.reto-banner-contenido{
   display:flex;
   flex-direction:column;
+  align-items:center;
   gap:14px;
-  margin:22px 0 18px;
-  padding:20px;
-  background:var(--gris-oscuro);
-  clip-path:var(--forma-bisel);
-  border-left:4px solid var(--naranja);
+  padding:24px 20px;
+  text-align:center;
 }
+/* Título en bloque, como el diseño: las dos líneas miden lo mismo de ancho.
+   "Concurso" en Montserrat Black a 2,27 veces el tamaño de la línea de
+   arriba (medido con las dos fuentes); cambiar el tamaño del bloque es
+   cambiar solo --banner-titulo. */
 .reto-banner-titulo{
-  font-family:'Anton',Impact,sans-serif;
-  font-weight:400;
-  font-size:var(--fs-subtitulo);
+  --banner-titulo:clamp(14px, calc(14px + 4 * (100vw - 360px) / 2200), 18px);
+  margin:0;
+  display:inline-flex;
+  flex-direction:column;
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-size:var(--banner-titulo);
+  line-height:1;
+  white-space:nowrap;
   text-transform:uppercase;
-  letter-spacing:.02em;
-  line-height:1.05;
-  margin:0 0 6px;
 }
-.reto-banner-texto{font-size:var(--fs-texto);line-height:1.55;color:var(--texto-suave);margin:0;}
+.reto-banner-titulo-arriba{font-weight:500;letter-spacing:.02em;}
+.reto-banner-titulo-grande{
+  font-weight:900;
+  font-size:2.27em;
+  line-height:.95;
+  margin-top:.12em;
+}
+.reto-banner-texto{margin:0;font-size:var(--fs-texto);line-height:1.35;max-width:34ch;}
+.reto-banner-codi{display:none;}
+.reto-banner-boton{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.35em;
+  width:100%;
+  padding:13px 22px;
+  background:var(--naranja);
+  color:#fff;
+  text-decoration:none;
+  text-transform:uppercase;
+  font-size:var(--fs-texto);
+  font-weight:400;
+  transition:background .15s ease;
+}
+.reto-banner-boton strong{font-weight:700;font-style:italic;}
+.reto-banner-boton:hover{background:var(--naranja-hover);}
 
 /* ---- Guion del video (paso 3 de la entrega) ---- */
 .guia-texto{font-size:var(--fs-texto);line-height:1.6;color:var(--texto-suave);margin:0 0 12px;}
@@ -183,8 +221,6 @@
 @media (min-width:960px){
   .reto-encabezado{text-align:left;}
   .reto-intro{margin-left:0;}
-  .reto-banner{flex-direction:row;align-items:center;justify-content:space-between;gap:28px;padding:24px 28px;}
-  .reto-banner-boton{width:auto;flex-shrink:0;}
 }
 
 /* Próximas fechas (anuncio de ganadores y gala), después del cierre */
@@ -245,3 +281,37 @@
   accent-color:var(--naranja);
 }
 .casilla-politica a{color:#fff;font-weight:700;}
+
+/* En fila cuando el banner mide 860 px o más; más angosto, queda como en
+   celular (uno debajo del otro). */
+@container (min-width:860px){
+  .reto-banner-contenido{
+    flex-direction:row;
+    justify-content:center;
+    gap:24px;
+    min-height:124px;
+    padding:16px 28px;
+    text-align:left;
+  }
+  .reto-banner-titulo{
+    text-align:center;
+    padding-right:24px;
+    border-right:2px solid #fff;
+    flex-shrink:0;
+  }
+  .reto-banner-texto{flex:1 1 0;min-width:0;max-width:36ch;}
+  .reto-banner-boton{width:auto;flex-shrink:0;margin-left:auto;}
+}
+
+/* Codi entre el texto y el botón, apoyado en el borde inferior del banner,
+   solo cuando el banner es ancho (pantallas grandes) */
+@container (min-width:1000px){
+  .reto-banner-codi{
+    display:block;
+    align-self:flex-end;
+    height:124px;
+    width:auto;
+    margin:-16px 0 -16px auto;
+  }
+  .reto-banner-boton{margin-left:0;}
+}

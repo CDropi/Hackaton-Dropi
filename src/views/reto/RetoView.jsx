@@ -40,15 +40,19 @@ export default function RetoView({ entrega, error, onReintentar, onEntregaEnviad
           </header>
 
           <section className="reto-banner">
-            <div className="reto-banner-textos">
-              <h2 className="reto-banner-titulo">Conoce las reglas del concurso</h2>
+            <div className="reto-banner-contenido">
+              <h2 className="reto-banner-titulo">
+                <span className="reto-banner-titulo-arriba">Conoce las reglas del</span>
+                <span className="reto-banner-titulo-grande">Concurso</span>
+              </h2>
               <p className="reto-banner-texto">
                 Antes de entregar, revisa cómo participar, qué debes entregar, cómo se califica y las reglas de uso.
               </p>
+              <img className="reto-banner-codi" src="/media/Codi_Banner.webp" alt="" />
+              <a className="reto-banner-boton" href={URL_LANDING} target="_blank" rel="noopener noreferrer">
+                Ver <strong>reglas y detalles</strong>
+              </a>
             </div>
-            <a className="boton boton--primario reto-banner-boton" href={URL_LANDING} target="_blank" rel="noopener noreferrer">
-              Ver reglas y detalles
-            </a>
           </section>
         </>
       ) : (
